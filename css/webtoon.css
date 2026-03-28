@@ -1,0 +1,184 @@
+/* ====== WEBTOON SCREEN ====== */
+.header {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--bg);
+  display: flex; align-items: center;
+  padding: 0 14px; height: 52px;
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+}
+.header.scrolled { border-color: var(--border); }
+.header-title { display: flex; align-items: center; gap: 4px; cursor: pointer; flex: 1; }
+.header-logo { font-size: 22px; font-weight: 900; color: var(--white); letter-spacing: -0.5px; }
+.header-sort-label { font-size: 13px; color: var(--white); font-weight: 500; display: flex; align-items: center; gap: 3px; }
+.header-sort-label .chevron { font-size: 11px; transition: transform 0.3s; }
+.header-sort-label .chevron.open { transform: rotate(180deg); }
+.header-actions { display: flex; align-items: center; gap: 10px; }
+.btn-cookie {
+  background: var(--red); color: white; font-size: 12px; font-weight: 700;
+  padding: 5px 10px; border-radius: var(--radius-pill); border: none; cursor: pointer;
+  white-space: nowrap; letter-spacing: -0.3px;
+  transition: transform 0.15s, opacity 0.15s;
+  animation: pulse 2.5s ease infinite;
+}
+.btn-cookie:active { transform: scale(0.95); opacity: 0.85; }
+.btn-coin {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: linear-gradient(135deg, #f5a623, #e08c0a); border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; font-size: 16px;
+  transition: transform 0.15s; box-shadow: 0 2px 6px rgba(245,166,35,0.4);
+}
+.btn-coin:active { transform: scale(0.9); }
+.btn-coin.clicked { transform: scale(1.1) rotate(15deg); }
+.btn-search {
+  background: none; border: none; cursor: pointer; color: var(--white);
+  padding: 4px; display: flex; align-items: center; transition: opacity 0.15s;
+}
+.btn-search:active { opacity: 0.6; }
+.btn-search svg { width: 22px; height: 22px; }
+
+/* ====== TOP30 SECTION ====== */
+.top30-section { padding: 16px 0 4px; }
+.top30-header { display: flex; align-items: center; justify-content: space-between; padding: 0 14px 12px; }
+.top30-title { font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: -0.3px; }
+.top30-more { background: none; border: none; color: var(--gray2); font-size: 18px; cursor: pointer; display: flex; align-items: center; padding: 0; }
+.top30-scroll { display: flex; gap: 8px; padding: 0 14px 12px; overflow-x: auto; scroll-behavior: smooth; }
+.top30-card {
+  flex-shrink: 0; width: 136px; height: 176px; border-radius: var(--radius);
+  overflow: hidden; position: relative; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.top30-card:active { transform: scale(0.96); }
+.top30-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.top30-card .rank-num {
+  position: absolute; bottom: 8px; left: 8px; font-size: 28px; font-weight: 900;
+  color: var(--white); text-shadow: 0 2px 8px rgba(0,0,0,0.8), 1px 1px 0 rgba(0,0,0,0.9);
+  line-height: 1; font-style: italic;
+}
+.top30-card .badge-new {
+  position: absolute; top: 7px; left: 7px; background: var(--green); color: white;
+  font-size: 10px; font-weight: 700; padding: 3px 6px; border-radius: var(--radius-sm);
+}
+
+/* ====== AD BANNER ====== */
+.ad-banner {
+  margin: 6px 14px 12px; background: #1e1e1e; border-radius: var(--radius);
+  padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+  position: relative; cursor: pointer; transition: background 0.15s;
+  border: 1px solid var(--border); overflow: hidden;
+}
+.ad-banner:active { background: #252525; }
+.ad-banner .ad-img {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover; flex-shrink: 0;
+  background: linear-gradient(135deg, #2a6b2a, #1a4a1a);
+  display: flex; align-items: center; justify-content: center; font-size: 24px;
+}
+.ad-banner .ad-content { flex: 1; }
+.ad-banner .ad-brand { font-size: 11px; color: var(--gray2); margin-bottom: 3px; display: flex; align-items: center; gap: 4px; }
+.ad-brand-logo { background: #cc2222; color: white; font-size: 9px; font-weight: 700; padding: 1px 4px; border-radius: 3px; }
+.ad-banner .ad-title { font-size: 14px; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.ad-banner .ad-sub { font-size: 12px; color: var(--gray2); }
+.ad-banner .ad-tag { position: absolute; top: 10px; right: 10px; font-size: 10px; color: var(--gray3); background: var(--bg3); padding: 2px 6px; border-radius: 3px; }
+.ad-banner .ad-arrow { color: var(--gray3); font-size: 16px; margin-right: 4px; }
+
+/* ====== TAB BAR (웹툰 / 베스트도전 등) ====== */
+.tab-bar, .bd-tab-bar { position: sticky; top: 52px; z-index: 90; background: var(--bg); border-bottom: 1px solid var(--border); }
+.tab-scroll, .bd-tab-scroll { display: flex; overflow-x: auto; padding: 0 14px; gap: 0; }
+.tab-item, .bd-tab-item {
+  flex-shrink: 0; padding: 13px 14px 11px; font-size: 15px; font-weight: 600;
+  color: var(--gray2); cursor: pointer; position: relative;
+  transition: color 0.2s; white-space: nowrap; border: none; background: none;
+}
+.tab-item.active, .bd-tab-item.active { color: var(--white); }
+.bd-tab-item.active { color: var(--green); }
+.tab-item.active::after, .bd-tab-item.active::after { content: ''; position: absolute; bottom: -1px; left: 0; right: 0; height: 2px; border-radius: 1px; }
+.tab-item.active::after { background: var(--white); }
+.bd-tab-item.active::after { background: var(--green); }
+.tab-item .badge-n {
+  position: absolute; top: 8px; right: 4px; width: 14px; height: 14px;
+  background: var(--red); border-radius: 50%; font-size: 9px; font-weight: 800;
+  color: white; display: flex; align-items: center; justify-content: center;
+}
+
+/* ====== FILTER CHIPS ====== */
+.filter-chips-wrapper { overflow: hidden; max-height: 0; opacity: 0; transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1), opacity 0.3s ease; background: var(--bg); }
+.filter-chips-wrapper.visible { max-height: 60px; opacity: 1; }
+.filter-chips { display: flex; gap: 7px; padding: 10px 14px 8px; overflow-x: auto; }
+.chip {
+  flex-shrink: 0; padding: 6px 14px; border-radius: var(--radius-pill); font-size: 13px;
+  font-weight: 600; cursor: pointer; transition: all 0.2s; border: 1.5px solid var(--border);
+  background: none; color: var(--gray2); white-space: nowrap;
+}
+.chip.active { background: var(--white); color: var(--bg); border-color: var(--white); }
+.chip:active { transform: scale(0.95); }
+
+/* ====== WEBTOON GRID ====== */
+.webtoon-grid { padding: 4px 14px 100px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px 10px; }
+.wt-card { cursor: pointer; transition: transform 0.2s; animation: fadeIn 0.4s ease both; }
+.wt-card:active { transform: scale(0.97); }
+.wt-card:nth-child(1){animation-delay:.02s} .wt-card:nth-child(2){animation-delay:.05s}
+.wt-card:nth-child(3){animation-delay:.08s} .wt-card:nth-child(4){animation-delay:.11s}
+.wt-card:nth-child(5){animation-delay:.14s} .wt-card:nth-child(6){animation-delay:.17s}
+.wt-thumb { width: 100%; aspect-ratio: 3/4; border-radius: var(--radius); overflow: hidden; position: relative; background: var(--bg3); margin-bottom: 7px; }
+.wt-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.3s; }
+.wt-card:hover .wt-thumb img { transform: scale(1.04); }
+.wt-day-badge { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.65); color: var(--gray1); font-size: 10px; font-weight: 600; padding: 3px 6px; border-radius: var(--radius-sm); backdrop-filter: blur(4px); }
+.wt-badge { position: absolute; top: 6px; left: 6px; font-size: 10px; font-weight: 700; padding: 3px 6px; border-radius: var(--radius-sm); }
+.wt-badge.new { background: var(--green); color: white; }
+.wt-badge.complete { background: rgba(0,0,0,0.65); color: var(--gray1); backdrop-filter: blur(4px); }
+.wt-title { font-size: 13px; font-weight: 700; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 3px; letter-spacing: -0.2px; }
+.wt-sub { font-size: 11.5px; color: var(--gray2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wt-sub.green { color: var(--green); }
+.wt-sub.tag { color: var(--gray2); font-size: 11px; }
+
+
+/* ====== BEST CHALLENGE (Included here since it's like Webtoon) ====== */
+.bd-header { position: sticky; top: 0; z-index: 100; background: var(--bg); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; height: 52px; border-bottom: 1px solid transparent; }
+.bd-header.scrolled { border-color: var(--border); }
+.bd-header-title { font-size: 20px; font-weight: 900; color: var(--white); letter-spacing: -0.5px; }
+.bd-header-search { background: none; border: none; cursor: pointer; color: var(--white); padding: 4px; display: flex; align-items: center; }
+.bd-popular-section { padding: 18px 0 0; }
+.bd-popular-title { font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: -0.3px; padding: 0 16px 14px; }
+.bd-popular-scroll { display: flex; gap: 12px; padding: 0 16px 16px; overflow-x: auto; }
+.bd-popular-card { flex-shrink: 0; width: calc((100vw - 56px) / 3); max-width: 120px; cursor: pointer; }
+.bd-popular-thumb { width: 100%; aspect-ratio: 1 / 1; border-radius: 6px; overflow: hidden; background: var(--bg3); margin-bottom: 8px; }
+.bd-popular-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bd-popular-name { font-size: 13px; font-weight: 600; color: var(--white); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 2px; }
+.bd-popular-author { font-size: 12px; color: var(--gray2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.bd-sort-bar-wrapper {
+  background: var(--bg); border-bottom: 1px solid var(--border);
+  position: sticky; top: 96px; z-index: 85; transition: opacity 0.2s;
+}
+.bd-sort-bar { display: flex; align-items: center; gap: 0; padding: 10px 16px 9px; }
+.bd-sort-item { font-size: 13px; font-weight: 600; color: var(--gray2); cursor: pointer; background: none; border: none; padding: 0; white-space: nowrap; }
+.bd-sort-item.active { color: var(--green); }
+.bd-sort-sep { color: var(--gray3); font-size: 12px; margin: 0 8px; }
+
+.bd-list { padding-bottom: 80px; }
+.bd-item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-bottom: 1px solid var(--border); cursor: pointer; transition: background 0.15s; position: relative; }
+.bd-item:active { background: #1a1a1a; }
+.bd-thumb { width: 80px; height: 80px; border-radius: 6px; overflow: hidden; background: var(--bg3); flex-shrink: 0; position: relative; }
+.bd-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.bd-thumb-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; }
+.badge-up-pill { display: inline-flex; align-items: center; justify-content: center; background: var(--red); color: white; font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: var(--radius-pill); letter-spacing: 0; margin-left: 6px; vertical-align: middle; }
+.bd-info { flex: 1; min-width: 0; }
+.bd-title-row { display: flex; align-items: center; margin-bottom: 3px; }
+.bd-title { font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: calc(100% - 60px); }
+.bd-author { font-size: 13px; color: var(--gray2); margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-desc { font-size: 13px; color: var(--gray2); margin-bottom: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bd-meta { display: flex; align-items: center; gap: 8px; }
+.bd-stars { font-size: 13px; color: var(--red); font-weight: 700; }
+.bd-time { font-size: 13px; color: var(--gray2); }
+
+/* SPECIFIC SHEET CLASSES */
+.sheet-selected { display: flex; align-items: center; justify-content: space-between; padding: 10px 20px 16px; }
+.sheet-selected-label { display: flex; align-items: center; gap: 8px; font-size: 16px; font-weight: 700; color: var(--green); }
+.sheet-selected-label .check { font-size: 16px; }
+.sheet-selected .badge-n-small { background: var(--red); color: white; font-size: 9px; font-weight: 800; width: 16px; height: 16px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+.sheet-info-btn { width: 28px; height: 28px; border-radius: 50%; background: var(--bg3); border: none; color: var(--gray2); font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.sheet-tooltip { margin: 0 16px 12px; background: var(--bg3); border-radius: var(--radius); padding: 14px 16px; position: relative; font-size: 14px; line-height: 1.5; color: var(--white); display: none; animation: fadeIn 0.2s ease; }
+.sheet-tooltip.show { display: block; }
+.sheet-tooltip .tooltip-close { position: absolute; top: 10px; right: 12px; background: none; border: none; color: var(--gray2); font-size: 18px; cursor: pointer; line-height: 1; }
+.sheet-option { padding: 16px 20px; font-size: 16px; color: var(--white); font-weight: 500; cursor: pointer; border-top: 1px solid var(--border); transition: background 0.15s; text-align: center; }
+.sheet-option:active { background: var(--bg3); }

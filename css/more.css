@@ -1,0 +1,115 @@
+/* ====== 더보기 SCREEN - 컴팩트 버전 ====== */
+.more-header {
+  position: sticky; top: 0; z-index: 100; background: var(--bg);
+  display: flex; align-items: center;
+  padding: 0 16px; height: 48px;
+  border-bottom: 1px solid var(--border);
+}
+.more-header-title {
+  font-size: 17px; font-weight: 800; color: var(--white); letter-spacing: -0.4px;
+}
+
+/* 유저 프로필 섹션 - 축소 */
+.more-profile-section {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 18px 20px 16px;
+}
+.more-username {
+  font-size: 18px; font-weight: 800; color: var(--white);
+  letter-spacing: -0.5px; margin-bottom: 5px;
+}
+.more-account-link {
+  font-size: 13px; color: var(--gray2); font-weight: 400;
+  display: flex; align-items: center; gap: 2px;
+  cursor: pointer; transition: color 0.15s;
+  background: none; border: none;
+}
+.more-account-link:active { color: var(--white); }
+
+/* 쿠키 배너 - 축소 */
+.more-cookie-banner {
+  margin: 0 14px 16px;
+  background: var(--bg2);
+  border: 1px solid #333;
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  cursor: pointer; transition: background 0.15s;
+}
+.more-cookie-banner:active { background: #222; }
+.more-cookie-left { display: flex; align-items: center; gap: 8px; }
+.more-cookie-icon { font-size: 18px; line-height: 1; }
+.more-cookie-label { font-size: 15px; font-weight: 500; color: var(--white); }
+.more-cookie-label span { color: var(--green); font-weight: 700; }
+.more-cookie-charge {
+  font-size: 13px; color: var(--gray2); font-weight: 500;
+  background: none; border: none; cursor: pointer;
+}
+
+/* 메뉴 그리드 행 - 더 컴팩트 (3행 4열) */
+.more-menu-section {
+  padding: 0 14px 16px;
+}
+.more-menu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+}
+.more-menu-item {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 14px 6px 12px;
+  cursor: pointer; position: relative;
+  transition: opacity 0.15s; background: none; border: none;
+}
+.more-menu-item:active { opacity: 0.6; }
+.more-menu-icon-wrap {
+  width: 44px; height: 44px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 7px; position: relative;
+}
+.more-menu-icon-wrap svg {
+  width: 38px; height: 38px;
+  stroke: var(--white); fill: none;
+  stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+}
+.more-menu-label {
+  font-size: 12px; font-weight: 500; color: var(--white);
+  letter-spacing: -0.2px; text-align: center; white-space: nowrap;
+}
+
+/* NEW 뱃지 */
+.more-badge-new {
+  position: absolute; top: -4px; right: -6px;
+  background: var(--red); color: white;
+  font-size: 8px; font-weight: 800;
+  padding: 2px 4px; border-radius: 8px;
+  letter-spacing: 0;
+}
+/* 초록 점 뱃지 */
+.more-badge-dot {
+  position: absolute; top: -2px; right: -2px;
+  width: 8px; height: 8px;
+  background: var(--green); border-radius: 50%;
+  border: 2px solid var(--bg);
+}
+
+/* 구분선 */
+.more-menu-divider {
+  height: 1px; background: var(--border); margin: 0 14px 0;
+}
+
+/* ====== 더보기 메뉴 시트 ====== */
+.more-menu-sheet {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%) translateY(100%);
+  width: 100%; max-width: 430px; background: var(--bg2); border-radius: 16px 16px 0 0;
+  z-index: 300; padding: 0 0 24px;
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.more-menu-sheet.show { transform: translateX(-50%) translateY(0); }
+.more-menu-option {
+  padding: 18px 20px; font-size: 16px; color: var(--white); font-weight: 500;
+  cursor: pointer; border-top: 1px solid var(--border); transition: background 0.15s;
+  text-align: center;
+}
+.more-menu-option:first-of-type { border-top: none; }
+.more-menu-option:active { background: var(--bg3); }

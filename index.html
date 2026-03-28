@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>네이버 웹툰</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/webtoon.css">
+  <link rel="stylesheet" href="css/author.css">
+  <link rel="stylesheet" href="css/my.css">
+  <link rel="stylesheet" href="css/more.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- ==========================================
+       1. WEBTOON TAB (웹툰 홈)
+  =========================================== -->
+  <div id="screenWebtoon" class="screen view active">
+    <header class="header" id="mainHeader">
+      <div class="header-title" onclick="openSortSheet()">
+        <span class="header-logo">네이버 웹툰</span>
+        <span class="header-sort-label" id="sortLabel">인기순</span>
+        <svg id="headerChevron" class="chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg>
+      </div>
+      <div class="header-actions">
+        <button class="btn-cookie">쿠키런오븐 무지개큐브 지급</button>
+        <button class="btn-coin" onclick="clickCoin(this)">C</button>
+        <button class="btn-search" onclick="openSearch()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="top30-section">
+      <div class="top30-header">
+        <div class="top30-title">TOP 30 랭킹</div>
+        <button class="top30-more"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg></button>
+      </div>
+      <div class="top30-scroll">
+        <div class="top30-card">
+          <img src="https://via.placeholder.com/136x176/222/fff?text=1" alt="rank1">
+          <div class="rank-num">1</div><div class="badge-new">NEW</div>
+        </div>
+        <div class="top30-card">
+          <img src="https://via.placeholder.com/136x176/333/fff?text=2" alt="rank2">
+          <div class="rank-num">2</div>
+        </div>
+        <div class="top30-card">
+          <img src="https://via.placeholder.com/136x176/222/fff?text=3" alt="rank3">
+          <div class="rank-num">3</div><div class="badge-new">NEW</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="ad-banner">
+      <div class="ad-img">🍕</div>
+      <div class="ad-content">
+        <div class="ad-brand"><span class="ad-brand-logo">AD</span> 도미노피자</div>
+        <div class="ad-title">도미노 첫 주문 시 50% 할인!</div>
+        <div class="ad-sub">지금 바로 주문하고 할인 받으세요</div>
+      </div>
+      <div class="ad-arrow"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg></div>
+    </div>
+
+    <div class="tab-bar">
+      <div class="tab-scroll">
+        <button class="tab-item">신작</button>
+        <button class="tab-item">매일</button>
+        <button class="tab-item active" onclick="selectDay('월')">월<div class="badge-n">N</div></button>
+        <button class="tab-item" onclick="selectDay('화')">화</button>
+        <button class="tab-item" onclick="selectDay('수')">수</button>
+        <button class="tab-item" onclick="selectDay('목')">목</button>
+        <button class="tab-item" onclick="selectDay('금')">금</button>
+        <button class="tab-item" onclick="selectDay('토')">토</button>
+        <button class="tab-item" onclick="selectDay('일')">일</button>
+        <button class="tab-item">완결</button>
+      </div>
+    </div>
+
+    <div class="filter-chips-wrapper" id="filterWrapper">
+      <div class="filter-chips">
+        <button class="chip active">전체장르</button>
+        <button class="chip">판타지</button>
+        <button class="chip">무협</button>
+        <button class="chip">로맨스</button>
+        <button class="chip">액션</button>
+        <button class="chip">스릴러</button>
+      </div>
+    </div>
+
+    <!-- 웹툰 그리드 영역 -->
+    <div class="webtoon-grid">
+      <div class="wt-card" onclick="alert('웹툰 상세 뷰는 구현되지 않았습니다.')">
+        <div class="wt-thumb grad-1">
+          <div class="thumb-art">🔥<div class="thumb-label">액션</div></div>
+          <div class="wt-day-badge">월,화</div><div class="wt-badge new">NEW</div>
+        </div>
+        <div class="wt-title">불꽃을 향해 쏴라</div>
+        <div class="wt-sub green">★9.99</div>
+      </div>
+      <!-- 추가 카드들 -->
+      <div class="wt-card"><div class="wt-thumb grad-2"><div class="thumb-art">👻<div class="thumb-label">스릴러</div></div></div><div class="wt-title">심야식당</div><div class="wt-sub green">★9.85</div></div>
+      <div class="wt-card"><div class="wt-thumb grad-3"><div class="thumb-art">✨<div class="thumb-label">로맨스</div></div></div><div class="wt-title">별빛 아래서</div><div class="wt-sub tag">로맨스</div></div>
+      <div class="wt-card"><div class="wt-thumb grad-4"><div class="thumb-art">🐉<div class="thumb-label">판타지</div></div></div><div class="wt-title">드래곤 슬레이어</div><div class="wt-sub green">★9.90</div></div>
+      <div class="wt-card"><div class="wt-thumb grad-5"><div class="thumb-art">🎭<div class="thumb-label">드라마</div></div></div><div class="wt-title">두 얼굴의 사나이</div><div class="wt-sub tag">드라마</div></div>
+      <div class="wt-card"><div class="wt-thumb grad-6"><div class="thumb-art">⚔️<div class="thumb-label">무협</div></div><div class="wt-badge complete">완결</div></div><div class="wt-title">강호기행록</div><div class="wt-sub green">★9.88</div></div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================
+       2. AUTHOR HOME TAB (작가 홈) - 독립 탭
+  =========================================== -->
+  <div id="screenAuthor" class="screen view">
+    <div class="ah-header">
+      <div class="ah-header-left">
+        <button class="ah-close-btn" onclick="switchTab('webtoon')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        </button>
+      </div>
+      <div class="ah-header-right">
+        <button class="ah-feed-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          작가홈 피드
+        </button>
+      </div>
+    </div>
+
+    <div class="ah-scroll-area">
+      <!-- 프로필 상단 -->
+      <div class="ah-profile-section">
+        <div class="ah-profile-top">
+          <div class="ah-avatar"><img class="ah-avatar-img" src="https://via.placeholder.com/72" alt="author"></div>
+          <div class="ah-author-meta">
+            <div class="ah-author-name-row">
+              <div class="ah-author-name">이말년</div>
+              <div class="ah-verified-badge"><svg viewBox="0 0 24 24" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="20 6 9 17 4 12"/></svg></div>
+              <div class="ah-chat-badge"><svg viewBox="0 0 24 24" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></div>
+            </div>
+            <div class="ah-bio">안녕하세요. 이말년입니다.<br>매주 수요일, 토요일 연재 중입니다.</div>
+          </div>
+        </div>
+        <div class="ah-stats-row">
+          <div class="ah-stat-item"><div class="ah-stat-value">1.2만</div><div class="ah-stat-label">팔로워</div></div>
+          <div class="ah-stat-sep"></div>
+          <div class="ah-stat-item"><div class="ah-stat-value">3</div><div class="ah-stat-label">게시글</div></div>
+          <div class="ah-stat-sep"></div>
+          <div class="ah-stat-item"><div class="ah-stat-value">2</div><div class="ah-stat-label">작품</div></div>
+        </div>
+        <div class="ah-action-row">
+          <button class="ah-profile-manage-btn" onclick="openProfileManage()">내 프로필 관리</button>
+          <button class="ah-share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+          <button class="ah-more-btn" onclick="openPrivacyManage()">⋮</button>
+        </div>
+      </div>
+
+      <!-- 안내 배너 -->
+      <div class="ah-info-banner">
+        <div class="ah-info-banner-header" onclick="toggleAuthorInfo()">
+          <div class="ah-info-icon">i</div>
+          <div class="ah-info-title">작가님의 사칭 계정 및 스팸에 주의해주세요</div>
+          <svg id="ahInfoChevron" class="ah-info-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6,9 12,15 18,9"/></svg>
+        </div>
+        <div class="ah-info-body" id="ahInfoBody">
+          <div class="ah-info-body-inner">
+            작가 홈은 작가님들이 독자들과 소통하기 위한 공간입니다.<br>
+            최근 네이버 웹툰이나 작가를 사칭하여 외부 사이트로 유도하거나 개인정보를 요구하는 사례가 발생하고 있습니다.<br><br>
+            수상한 링크 클릭을 주의하시고, 피해가 발생하지 않도록 각별히 유의해 주시기 바랍니다.<br>
+            <span class="ah-info-link">스팸 계정 및 게시물 신고 방법 안내</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 탭 -->
+      <div class="ah-tab-bar">
+        <button class="ah-tab-item active" onclick="selectAuthorTab('post')">게시글 <span class="ah-tab-badge">N</span></button>
+        <button class="ah-tab-item" onclick="selectAuthorTab('watching')">보고있는작품</button>
+      </div>
+
+      <!-- 게시글 패널 -->
+      <div id="ahPanelPost" class="ah-tab-panel active">
+        <!-- Post 1 -->
+        <div class="ah-post">
+          <div class="ah-post-header">
+            <div class="ah-post-avatar"><img class="ah-post-avatar-img" src="https://via.placeholder.com/40" alt="avatar"></div>
+            <div class="ah-post-meta">
+              <div class="ah-post-name-row">
+                <span class="ah-post-name">이말년</span>
+                <span class="ah-post-verified"><svg viewBox="0 0 24 24" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"><polyline points="20 6 9 17 4 12"/></svg></span>
+              </div>
+              <div class="ah-post-date">10분 전</div>
+            </div>
+            <button class="ah-post-kebab">⋮</button>
+          </div>
+          <div class="ah-post-text">오늘 휴재 공지 드립니다.<br>어깨 통증이 재발하여 부득이하게 이번 주 연재를 쉬어가게 되었습니다. 기다려주신 독자 여러분께 정말 죄송합니다. 다음 주에 2배 분량으로 보답하겠습니다. 항상 감사합니다! 🙏</div>
+          <button class="ah-post-more" onclick="expandPost(this)">자세히 보기</button>
+          
+          <div class="ah-post-images">
+            <div class="ah-post-img-single">
+              <div class="ah-post-img-single-inner">🏥</div>
+            </div>
+            <div class="ah-post-img-dots">
+              <div class="ah-post-img-dot"></div>
+              <div class="ah-post-img-dot inactive"></div>
+            </div>
+          </div>
+          
+          <div class="ah-post-actions">
+            <button class="ah-post-action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> 1.5만</button>
+            <button class="ah-post-action-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg> 3,412</button>
+            <button class="ah-post-share-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></button>
+          </div>
+          <div class="ah-post-comment-preview">
+            <div class="ah-post-comment-text"><strong>웹툰광:</strong> 작가님 건강이 최고입니다! 푹 쉬고 오세요.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 보고있는작품 패널 -->
+      <div id="ahPanelWatching" class="ah-tab-panel">
+        <div class="ah-watching-section">
+           <div class="ah-watching-item">
+             <div class="ah-watching-thumb grad-1"><div class="ah-watching-thumb-inner">🔥</div></div>
+             <div class="ah-watching-info">
+               <div class="ah-watching-name">불꽃을 향해 쏴라</div>
+               <div class="ah-watching-author">김작가</div>
+             </div>
+           </div>
+           <div class="ah-watching-item">
+             <div class="ah-watching-thumb grad-2"><div class="ah-watching-thumb-inner">👻</div></div>
+             <div class="ah-watching-info">
+               <div class="ah-watching-name">심야식당</div>
+               <div class="ah-watching-author">박작가</div>
+             </div>
+           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================
+       3. MY TAB
+  =========================================== -->
+  <div id="screenMy" class="screen view">
+    <header class="my-header" id="myHeader">
+      <div class="my-header-title">MY</div>
+      <div class="my-header-actions">
+        <button class="my-cookie-btn"><span class="my-cookie-label">쿠키</span><span class="my-cookie-count">100개</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gray1)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></button>
+        <button class="my-icon-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+      </div>
+    </header>
+
+    <div class="my-tab-bar">
+      <div class="my-tab-scroll">
+        <button class="my-tab-item active" onclick="selectMyTab('Author')">관심작가</button>
+        <button class="my-tab-item" onclick="selectMyTab('Webtoon')">관심웹툰</button>
+        <button class="my-tab-item" onclick="selectMyTab('Recent')">최근 본</button>
+        <button class="my-tab-item" onclick="selectMyTab('Collection')">소장</button>
+        <button class="my-tab-item" onclick="selectMyTab('Draft')">임시저장</button>
+        <button class="my-tab-item" onclick="selectMyTab('Comment')">댓글</button>
+      </div>
+    </div>
+
+    <!-- MY 패널 영역 -->
+    <!-- 관심작가 패널 -->
+    <div id="myPanelAuthor" class="my-tab-panel active">
+      <div class="my-sub-sticky">
+        <div class="my-sort-row">
+          <span class="my-count">전체 2</span>
+          <button class="my-sort-btn" onclick="openMySortSheet()">가나다순 <svg class="my-sort-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
+        </div>
+      </div>
+      <div class="my-hot-banner">
+        <div class="my-hot-icon">
+          <div class="my-hot-icon-text">HOT</div>
+          <div class="my-hot-dot"></div>
+        </div>
+        <div class="my-hot-info">
+          <div class="my-hot-title">지금 뜨는 작가는?</div>
+          <div class="my-hot-sub">실시간 인기 작가 보러가기</div>
+        </div>
+        <div class="my-hot-arrow"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg></div>
+      </div>
+      <div class="my-author-list">
+        <div class="my-author-item">
+          <div class="my-author-avatar"><img src="https://via.placeholder.com/56" alt="author1"><div class="more-badge-new">N</div></div>
+          <div class="my-author-info">
+            <div class="my-author-name">이말년</div>
+            <div class="my-author-work">이말년씨리즈</div>
+            <div class="my-author-update">신규 게시물 1</div>
+          </div>
+          <button class="my-bell-btn"><svg class="my-bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+        </div>
+        <!-- 추가 작가 아이템... -->
+      </div>
+    </div>
+
+    <!-- 관심웹툰 패널 (편집 가능) -->
+    <div id="myPanelWebtoon" class="my-tab-panel">
+      <div class="my-wt-header-bar my-sub-sticky">
+        <div class="my-wt-header-left">
+          <span class="my-wt-total">전체 20</span>
+          <button class="my-wt-sort-btn" onclick="openWtSortSheet()">업데이트순 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
+        </div>
+        <button class="my-edit-btn" onclick="enterEditMode()">편집</button>
+      </div>
+      <div class="my-recommend-banner">
+         <div class="my-recommend-inner">
+           <div class="my-recommend-thumb grad-5"><div class="my-recommend-thumb-art">🎭</div></div>
+           <div class="my-recommend-content">
+             <div class="my-recommend-tag">회원님을 위한 맞춤 추천!</div>
+             <div class="my-recommend-title">두 얼굴의 사나이</div>
+           </div>
+         </div>
+      </div>
+      <div class="my-wt-list" style="padding-bottom:100px;">
+        <div class="my-wt-item" onclick="toggleCheck(this)">
+          <div class="my-wt-thumb grad-1"><div class="my-wt-thumb-art">🔥</div><div class="my-wt-badge-new">UP</div></div>
+          <div class="my-wt-info">
+            <div class="my-wt-title-row">
+              <span class="my-wt-title">불꽃을 향해 쏴라</span>
+            </div>
+            <div class="my-wt-date">24.10.12</div>
+            <div class="my-wt-new-ep">92화</div>
+          </div>
+          <div class="my-wt-right">
+            <button class="my-bell-btn"><svg class="my-bell-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg></button>
+            <div class="my-wt-checkbox"><svg class="check-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 최근 본 패널 -->
+    <div id="myPanelRecent" class="my-tab-panel">
+      <div class="my-recent-chips">
+        <button class="my-recent-chip active" onclick="selectRecentChip(this)">전체</button>
+        <button class="my-recent-chip" onclick="selectRecentChip(this)">웹툰 <div class="chip-dot"></div></button>
+        <button class="my-recent-chip" onclick="selectRecentChip(this)">베스트도전</button>
+        <button class="my-recent-edit-btn">편집</button>
+      </div>
+      <div class="my-recent-recommend">
+         <div class="my-recent-rec-inner">
+           <div class="my-recent-rec-thumb grad-2"><div class="my-recent-rec-art">👻</div></div>
+           <div class="my-recent-rec-content">
+             <div class="my-recent-rec-tag">맞춤 추천</div>
+             <div class="my-recent-rec-title">추천작: 심야식당</div>
+           </div>
+         </div>
+      </div>
+      <div class="my-recent-list">
+        <div class="my-recent-item">
+          <div class="my-recent-thumb-wrap grad-1"><div class="my-recent-thumb-art">🔥</div><div class="my-recent-badge-new">UP</div></div>
+          <div class="my-recent-info">
+            <div class="my-recent-title-row"><span class="my-recent-title">불꽃을 향해 쏴라</span></div>
+            <div class="my-recent-date">24.10.16</div>
+            <div class="my-recent-new-ep">92화 업데이트!</div>
+          </div>
+          <div class="my-recent-right">
+            <div class="my-recent-continue">이어보기</div>
+            <div class="my-recent-ep-num">90화</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 소장 패널 -->
+    <div id="myPanelCollection" class="my-tab-panel">
+      <div class="my-collection-header my-sub-sticky">
+        <div class="my-collection-left">
+          <span class="my-collection-total">전체 1</span>
+          <button class="my-collection-sort-btn" onclick="openCollectionSortSheet()">가나다순 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
+        </div>
+        <button class="my-collection-edit">편집</button>
+      </div>
+      <div class="my-collection-grid">
+        <div class="my-collection-card">
+          <div class="thumb-wrap grad-4"><div class="thumb-art">🐉</div></div>
+          <div class="my-collection-name">드래곤 슬레이어</div>
+          <div class="my-collection-ep">총 120화 소장</div>
+          <button class="my-collection-view-btn">보러가기</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 임시저장 패널 -->
+    <div id="myPanelDraft" class="my-tab-panel">
+      <div class="my-draft-header my-sub-sticky">
+        <span class="my-draft-total">전체 1</span>
+        <button class="my-draft-edit">편집</button>
+      </div>
+      <div class="my-draft-item">
+        <div class="my-draft-thumb grad-6"><div class="thumb-art-sm">⚔️</div></div>
+        <div class="my-draft-info">
+          <div class="my-draft-title">강호기행록</div>
+          <div class="my-draft-sub">3화 (15.2MB)</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 댓글 패널 -->
+    <div id="myPanelComment" class="my-tab-panel">
+      <div class="my-comment-header-bar my-sub-sticky">
+        <span class="my-comment-total">전체 2</span>
+        <button class="my-comment-sort-btn" onclick="openCommentSortSheet()">최신순 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6,9 12,15 18,9"/></svg></button>
+      </div>
+      <div class="my-comment-stats">
+        <div class="my-comment-stats-inner">
+          <div class="my-comment-stat"><div class="my-comment-stat-label">작성한 댓글</div><div class="my-comment-stat-value">2</div></div>
+          <div class="my-comment-stat"><div class="my-comment-stat-label">받은 답글</div><div class="my-comment-stat-value">0</div></div>
+          <div class="my-comment-stat"><div class="my-comment-stat-label">받은 좋아요</div><div class="my-comment-stat-value">15</div></div>
+        </div>
+      </div>
+      <div class="my-comment-list" style="padding-bottom:100px;">
+        <div class="my-comment-item">
+          <div class="my-comment-item-header">
+            <div class="my-comment-date">24.10.15 14:30</div>
+            <button class="my-comment-delete-btn">×</button>
+          </div>
+          <div class="my-comment-type-badge">댓글</div>
+          <div class="my-comment-text">정말 재미있게 보고 있습니다! 작가님 화이팅!</div>
+          <div class="my-comment-origin">
+            <div class="my-comment-origin-thumb grad-1"><div class="thumb-art-xs">🔥</div></div>
+            <div class="my-comment-origin-info"><div class="my-comment-origin-title">불꽃을 향해 쏴라 - 92화</div></div>
+            <div class="my-comment-origin-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9,18 15,12 9,6"/></svg></div>
+          </div>
+          <div class="my-comment-footer">
+            <div class="my-comment-reply-link">답글달기 0</div>
+            <div class="my-comment-likes">
+              <button class="my-comment-like-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg> 15</button>
+              <button class="my-comment-like-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg> 0</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================
+       4. MORE TAB (더보기)
+  =========================================== -->
+  <div id="screenMore" class="screen view">
+    <header class="more-header">
+      <div class="more-header-title">더보기</div>
+    </header>
+
+    <div class="more-profile-section">
+      <div class="more-username">웹툰러버123 님</div>
+      <button class="more-account-link">네이버 계정 관리 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9,18 15,12 9,6"/></svg></button>
+    </div>
+
+    <div class="more-cookie-banner">
+      <div class="more-cookie-left">
+        <div class="more-cookie-icon">🍪</div>
+        <div class="more-cookie-label">내 쿠키 <span>100개</span></div>
+      </div>
+      <button class="more-cookie-charge">충전하기</button>
+    </div>
+
+    <div class="more-menu-divider"></div>
+
+    <div class="more-menu-section">
+      <div class="more-menu-grid">
+        <!-- 행 1 -->
+        <button class="more-menu-item">
+          <div class="more-menu-icon-wrap"><svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="more-menu-label">다운로드함</div>
+        </button>
+        <button class="more-menu-item">
+          <div class="more-menu-icon-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+          <div class="more-menu-label">웹툰 오프라인</div>
+        </button>
+        <button class="more-menu-item">
+          <div class="more-menu-icon-wrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg><div class="more-badge-new">N</div></div>
+          <div class="more-menu-label">선물함</div>
+        </button>
+        <button class="more-menu-item">
+          <div class="more-menu-icon-wrap"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+          <div class="more-menu-label">쿠키오븐</div>
+        </button>
+        <!-- 추가 기능 모의 -->
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ==========================================
+       BOTTOM NAV BAR
+  =========================================== -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('webtoon')">
+      <div class="nav-icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+      <div class="nav-label">웹툰</div>
+    </button>
+    <button class="nav-item" onclick="switchTab('author')">
+      <div class="nav-icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <div class="nav-label">작가홈</div>
+    </button>
+    <button class="nav-item" onclick="switchTab('my')">
+      <div class="nav-icon"><svg class="nav-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><div class="nav-badge">1</div></div>
+      <div class="nav-label">MY</div>
+    </button>
+    <button class="nav-item" onclick="switchTab('more')">
+      <div class="nav-icon"><svg class="nav-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg><div class="mission-badge">미션</div></div>
+      <div class="nav-label">더보기</div>
+    </button>
+  </nav>
+
+  <!-- ==========================================
+       OVERLAYS AND SHEETS
+  =========================================== -->
+  <div id="overlay" class="overlay"></div>
+
+</div> <!-- #app -->
+
+<!-- Scripts -->
+<script src="js/main.js"></script>
+<script src="js/overlay.js"></script>
+<script src="js/swipe.js"></script>
+<script src="js/webtoon.js"></script>
+<script src="js/author.js"></script>
+<script src="js/my.js"></script>
+
+</body>
+</html>

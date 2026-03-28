@@ -1,0 +1,361 @@
+/* ====== 작가 홈 탭 ====== */
+/* 작가 홈 헤더 */
+.ah-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; height: 52px; flex-shrink: 0;
+  background: var(--bg);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
+  position: relative; z-index: 10;
+}
+.ah-header.scrolled { border-color: var(--border); }
+.ah-header-left { display: flex; align-items: center; }
+.ah-close-btn {
+  background: none; border: none; cursor: pointer; color: var(--white);
+  padding: 4px; display: flex; align-items: center;
+}
+.ah-close-btn svg { width: 24px; height: 24px; }
+.ah-header-right { display: flex; align-items: center; gap: 4px; }
+.ah-feed-btn {
+  background: none; border: none; cursor: pointer; color: var(--white);
+  display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 500;
+  padding: 6px 8px;
+}
+.ah-feed-btn svg { width: 20px; height: 20px; }
+/* 작가 홈 스크롤 영역 */
+.ah-scroll-area {
+  flex: 1; overflow-y: auto; overflow-x: hidden;
+  -webkit-overflow-scrolling: touch; padding-bottom: 80px;
+}
+/* 작가 홈 프로필 섹션 */
+.ah-profile-section { padding: 20px 16px 16px; }
+/* 작가 홈 통계 행 */
+.ah-stats-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.ah-stat-item {
+  display: flex; flex-direction: column; align-items: center;
+  flex: 1; cursor: pointer; transition: opacity 0.15s;
+}
+.ah-stat-item:active { opacity: 0.6; }
+.ah-stat-value {
+  font-size: 16px; font-weight: 800; color: var(--white);
+  letter-spacing: -0.5px; margin-bottom: 4px;
+}
+.ah-stat-label {
+  font-size: 11px; color: var(--gray2); font-weight: 500;
+}
+.ah-stat-sep {
+  width: 1px; height: 20px; background: var(--border);
+}
+.ah-profile-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.ah-avatar {
+  width: 72px; height: 72px; border-radius: 50%; overflow: hidden;
+  flex-shrink: 0; background: var(--bg3); border: 2px solid var(--border);
+}
+.ah-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ah-author-meta { flex: 1; min-width: 0; }
+.ah-author-name-row { display: flex; align-items: center; gap: 6px; margin-bottom: 4px; }
+.ah-author-name { font-size: 20px; font-weight: 800; color: var(--white); letter-spacing: -0.5px; }
+.ah-verified-badge {
+  width: 20px; height: 20px; background: var(--green); border-radius: 4px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ah-verified-badge svg { width: 12px; height: 12px; }
+.ah-chat-badge {
+  width: 22px; height: 22px; background: #1a6aff; border-radius: 5px;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.ah-chat-badge svg { width: 14px; height: 14px; }
+.ah-bio { font-size: 14px; color: var(--white); line-height: 1.5; margin-bottom: 14px; }
+/* 작가 홈 버튼 행 */
+.ah-action-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.ah-profile-manage-btn {
+  flex: 1; height: 44px; background: var(--bg2); border: 1px solid #3a3a3a;
+  border-radius: var(--radius); color: var(--white); font-size: 15px; font-weight: 500;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s;
+}
+.ah-profile-manage-btn:active { transform: scale(0.96); background: var(--bg3); }
+.ah-share-btn, .ah-more-btn {
+  width: 44px; height: 44px; background: var(--bg2); border: 1px solid #3a3a3a;
+  border-radius: var(--radius); color: var(--white); font-size: 16px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background 0.15s;
+}
+.ah-share-btn:active, .ah-more-btn:active { transform: scale(0.96); background: var(--bg3); }
+.ah-share-btn svg { width: 18px; height: 18px; }
+/* 작가 홈 안내 배너 */
+.ah-info-banner {
+  margin: 0 0 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.ah-info-banner-header {
+  display: flex; align-items: center; gap: 8px;
+  padding: 13px 16px; cursor: pointer;
+}
+.ah-info-icon {
+  width: 18px; height: 18px; border-radius: 50%; background: var(--gray3);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: var(--white); flex-shrink: 0;
+}
+.ah-info-title { flex: 1; font-size: 14px; color: var(--white); font-weight: 400; }
+.ah-info-chevron { color: var(--gray2); font-size: 14px; font-weight: 400; transition: transform 0.3s; }
+.ah-info-chevron.open { transform: rotate(180deg); }
+.ah-info-body {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+}
+.ah-info-body.open { max-height: 300px; }
+.ah-info-body-inner {
+  padding: 0 16px 16px;
+  font-size: 13px; color: var(--gray2); line-height: 1.65;
+}
+.ah-info-link {
+  color: var(--gray2); font-size: 13px; text-decoration: underline;
+  margin-top: 10px; display: inline-block; cursor: pointer;
+}
+/* 작가 홈 작품 섹션 */
+.ah-works-section { padding: 20px 0 0; }
+.ah-works-title { font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: -0.3px; padding: 0 16px 12px; }
+.ah-works-scroll { display: flex; gap: 12px; padding: 0 16px 20px; overflow-x: auto; }
+.ah-work-card { flex-shrink: 0; width: 130px; cursor: pointer; }
+.ah-work-thumb {
+  width: 130px; height: 170px; border-radius: var(--radius); overflow: hidden;
+  background: var(--bg3); margin-bottom: 8px; position: relative;
+}
+.ah-work-thumb-inner { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.ah-work-complete-badge {
+  position: absolute; top: 6px; left: 6px;
+  background: rgba(0,0,0,0.75); color: var(--gray1);
+  font-size: 10px; font-weight: 700; padding: 3px 7px; border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+.ah-work-name { font-size: 13px; font-weight: 600; color: var(--white); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ah-work-meta { font-size: 12px; color: var(--gray2); }
+/* 작가 홈 탭바 */
+.ah-tab-bar {
+  border-bottom: 1px solid var(--border);
+  display: flex; padding: 0 16px;
+  position: sticky; top: 0; background: var(--bg); z-index: 5;
+}
+.ah-tab-item {
+  padding: 14px 20px 12px; font-size: 15px; font-weight: 600;
+  color: var(--gray2); cursor: pointer; position: relative;
+  border: none; background: none; transition: color 0.2s; white-space: nowrap;
+}
+.ah-tab-item.active { color: var(--white); }
+.ah-tab-item.active::after {
+  content: ''; position: absolute; bottom: -1px; left: 0; right: 0;
+  height: 2px; background: var(--white); border-radius: 1px;
+}
+.ah-tab-badge {
+  display: inline-flex; width: 16px; height: 16px; background: var(--red);
+  border-radius: 50%; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 800; color: white; margin-left: 4px; vertical-align: middle;
+}
+/* 작가 홈 탭 패널 */
+.ah-tab-panel { display: none; }
+.ah-tab-panel.active { display: block; }
+/* 작가 홈 게시글 */
+.ah-post { border-bottom: 1px solid var(--border); padding: 16px; }
+.ah-post-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.ah-post-avatar {
+  width: 40px; height: 40px; border-radius: 50%; overflow: hidden;
+  background: var(--bg3); flex-shrink: 0;
+}
+.ah-post-avatar-img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ah-post-meta { flex: 1; }
+.ah-post-name-row { display: flex; align-items: center; gap: 5px; margin-bottom: 2px; }
+.ah-post-name { font-size: 14px; font-weight: 700; color: var(--white); }
+.ah-post-verified { width: 16px; height: 16px; background: var(--green); border-radius: 3px; display: flex; align-items: center; justify-content: center; }
+.ah-post-chat { width: 18px; height: 18px; background: #1a6aff; border-radius: 4px; display: flex; align-items: center; justify-content: center; }
+.ah-post-date { font-size: 12px; color: var(--gray2); }
+.ah-post-kebab { background: none; border: none; color: var(--gray2); font-size: 20px; cursor: pointer; padding: 4px; line-height: 1; }
+.ah-post-text {
+  font-size: 15px; color: var(--white); line-height: 1.6; margin-bottom: 12px;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.ah-post-text.expanded { display: block; -webkit-line-clamp: unset; }
+.ah-post-more { background: none; border: none; color: var(--green); font-size: 14px; font-weight: 500; cursor: pointer; padding: 0; margin-bottom: 12px; }
+/* 작가 홈 게시글 이미지 */
+.ah-post-images { margin-bottom: 12px; }
+.ah-post-img-single {
+  width: 100%; border-radius: var(--radius); overflow: hidden;
+  background: var(--bg3); position: relative;
+}
+.ah-post-img-single-inner {
+  width: 100%; aspect-ratio: 4/3;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 48px; background: linear-gradient(135deg, #1a2a1a, #2a5a2a);
+}
+.ah-post-img-dots { display: flex; justify-content: center; gap: 6px; margin-top: 8px; }
+.ah-post-img-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+.ah-post-img-dot.inactive { background: var(--gray3); }
+/* 작가 홈 게시글 액션 */
+.ah-post-actions { display: flex; align-items: center; gap: 16px; padding-top: 4px; }
+.ah-post-action-btn {
+  display: flex; align-items: center; gap: 5px;
+  background: none; border: none; color: var(--gray2); font-size: 15px; cursor: pointer; padding: 0;
+}
+.ah-post-action-btn svg { width: 20px; height: 20px; }
+.ah-post-share-btn {
+  background: none; border: none; color: var(--gray2); cursor: pointer; padding: 0;
+  margin-left: auto;
+}
+.ah-post-share-btn svg { width: 20px; height: 20px; }
+/* 작가 홈 댓글 미리보기 */
+.ah-post-comment-preview {
+  margin-top: 10px; background: var(--bg2); border-radius: var(--radius-sm);
+  padding: 10px 12px; border: 1px solid var(--border);
+}
+.ah-post-comment-text { font-size: 13px; color: var(--gray2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ah-post-comment-text strong { color: var(--white); font-weight: 600; }
+/* 작가 홈 보고있는작품 탭 */
+.ah-watching-section { padding: 16px; }
+.ah-watching-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer;
+}
+.ah-watching-item:last-child { border-bottom: none; }
+.ah-watching-thumb {
+  width: 56px; height: 72px; border-radius: var(--radius-sm);
+  overflow: hidden; background: var(--bg3); flex-shrink: 0;
+}
+.ah-watching-thumb-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+.ah-watching-info { flex: 1; min-width: 0; }
+.ah-watching-name { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ah-watching-author { font-size: 13px; color: var(--gray2); }
+/* ====== 내 프로필 관리 오버레이 ====== */
+.profile-manage-overlay {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%) translateY(100%);
+  width: 100%; max-width: 430px; height: 100%;
+  background: var(--bg); z-index: 700;
+  display: none; flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.profile-manage-overlay.show { transform: translateX(-50%) translateY(0); }
+.pm-header {
+  display: flex; align-items: center; justify-content: center;
+  position: relative; height: 52px; flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+}
+.pm-header-title { font-size: 17px; font-weight: 700; color: var(--white); letter-spacing: -0.3px; }
+.pm-close-btn {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--white);
+  padding: 4px; display: flex; align-items: center;
+}
+.pm-close-btn svg { width: 22px; height: 22px; }
+.pm-scroll { flex: 1; overflow-y: auto; padding: 24px 16px 80px; }
+.pm-section-label {
+  font-size: 16px; font-weight: 700; color: var(--white); letter-spacing: -0.3px;
+  margin-bottom: 20px;
+}
+.pm-avatar-wrap {
+  display: flex; justify-content: center; margin-bottom: 24px;
+  width: fit-content; margin-left: auto; margin-right: auto; position: relative;
+}
+.pm-avatar {
+  width: 88px; height: 88px; border-radius: 50%; overflow: hidden;
+  background: #2e2e2e; display: flex; align-items: center; justify-content: center;
+}
+.pm-camera-btn {
+  position: absolute; bottom: 0; right: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: #3a3a3a; border: 2.5px solid var(--bg);
+  display: flex; align-items: center; justify-content: center; cursor: pointer;
+}
+.pm-camera-btn svg { width: 15px; height: 15px; color: var(--gray2); }
+.pm-input-wrap {
+  background: var(--bg2); border-radius: var(--radius);
+  padding: 0 14px; margin-bottom: 24px;
+  border: 1px solid #2e2e2e; display: flex; align-items: center; height: 52px;
+}
+.pm-input {
+  flex: 1; background: none; border: none; color: var(--white);
+  font-size: 15px; font-family: inherit; outline: none; padding: 0;
+}
+.pm-input::placeholder { color: var(--gray3); }
+.pm-input-counter { font-size: 14px; color: var(--gray2); flex-shrink: 0; white-space: nowrap; }
+.pm-textarea-wrap {
+  background: var(--bg2); border-radius: var(--radius);
+  padding: 14px; margin-bottom: 24px;
+  border: 1px solid #2e2e2e; min-height: 130px;
+  display: flex; flex-direction: column;
+}
+.pm-textarea {
+  flex: 1; background: none; border: none; color: var(--white);
+  font-size: 15px; font-family: inherit; outline: none; resize: none;
+  min-height: 80px; line-height: 1.5;
+}
+.pm-textarea::placeholder { color: var(--gray3); }
+.pm-textarea-counter { text-align: right; font-size: 14px; color: var(--gray2); margin-top: 6px; }
+.pm-url-preview {
+  font-size: 14px; color: var(--gray2); margin-bottom: 10px; letter-spacing: -0.2px;
+  word-break: break-all;
+}
+.pm-url-preview span { color: var(--white); font-weight: 600; }
+.pm-url-hint { font-size: 13px; color: var(--gray2); line-height: 2; letter-spacing: -0.2px; }
+.pm-url-hint::before { content: '· '; }
+.pm-footer {
+  display: flex; flex-shrink: 0;
+  height: 60px; position: absolute; bottom: 0; left: 0; right: 0;
+  border-top: 1px solid var(--border);
+}
+.pm-cancel-btn {
+  flex: 1; background: #3a3a3a; border: none; color: var(--white);
+  font-size: 17px; font-weight: 600; cursor: pointer; transition: background 0.15s;
+}
+.pm-cancel-btn:active { background: #444; }
+.pm-confirm-btn {
+  flex: 1; background: var(--green); border: none; color: white;
+  font-size: 17px; font-weight: 700; cursor: pointer; transition: opacity 0.15s;
+}
+.pm-confirm-btn:active { opacity: 0.85; }
+/* ====== 정보 공개 관리 오버레이 ====== */
+.privacy-manage-overlay {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%) translateY(100%);
+  width: 100%; max-width: 430px; height: 100%;
+  background: var(--bg); z-index: 700;
+  display: none; flex-direction: column;
+  transition: transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
+}
+.privacy-manage-overlay.show { transform: translateX(-50%) translateY(0); }
+.privacy-header {
+  display: flex; align-items: center; justify-content: center;
+  position: relative; height: 52px; flex-shrink: 0;
+  border-bottom: 1px solid var(--border);
+}
+.privacy-header-title { font-size: 17px; font-weight: 700; color: var(--white); letter-spacing: -0.3px; }
+.privacy-close-btn {
+  position: absolute; left: 16px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--white);
+  padding: 4px; display: flex; align-items: center;
+}
+.privacy-close-btn svg { width: 22px; height: 22px; }
+.privacy-scroll { flex: 1; overflow-y: auto; padding: 0; }
+.privacy-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 16px; border-bottom: 1px solid var(--border);
+}
+.privacy-item-label {
+  font-size: 15px; color: var(--white); font-weight: 500;
+}
+/* 토글 스위치 */
+.toggle-switch {
+  position: relative; width: 51px; height: 31px;
+  background: var(--gray3); border-radius: 31px;
+  cursor: pointer; transition: background 0.2s;
+}
+.toggle-switch.on { background: var(--green); }
+.toggle-knob {
+  position: absolute; top: 2px; left: 2px;
+  width: 27px; height: 27px; background: white; border-radius: 50%;
+  transition: transform 0.2s;
+}
+.toggle-switch.on .toggle-knob { transform: translateX(20px); }
